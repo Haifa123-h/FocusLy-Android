@@ -17,9 +17,11 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.focusly.android.repository.UserRepository;
+
 /**
  * Registration Activity for FocusLy.
- * Handles user input for account creation and validates fields before proceeding.
+ * Handles user input for account creation, validation, and persistence in Room.
  */
 public class RegisterActivity extends AppCompatActivity {
 
@@ -27,11 +29,15 @@ public class RegisterActivity extends AppCompatActivity {
     private EditText etEmail;
     private EditText etPassword;
     private CheckBox cbTerms;
+    private Button btnSignUp;
+    private UserRepository userRepository;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_register);
+
+        userRepository = new UserRepository(this);
 
         // Bind Views
         etFullName = findViewById(R.id.etFullName);
@@ -40,7 +46,7 @@ public class RegisterActivity extends AppCompatActivity {
         cbTerms = findViewById(R.id.cbTerms);
 
         TextView tvTermsLabel = findViewById(R.id.tvTermsLabel);
-        Button btnSignUp = findViewById(R.id.btnSignUp);
+        btnSignUp = findViewById(R.id.btnSignUp);
         TextView tvAlreadyHaveAccount = findViewById(R.id.tvAlreadyHaveAccount);
 
         // Format Terms Label ("I agree to the terms & conditions")
@@ -140,7 +146,26 @@ public class RegisterActivity extends AppCompatActivity {
             return;
         }
 
-        // Success - Local Validation Passed
-        Toast.makeText(this, "Form valid! Account creation will be implemented with persistence later.", Toast.LENGTH_LONG).show();
+        // 5. Persist regular USER account in Room asynchronously
+        btnSignUp.setEnabled(false);
+        userRepository.registerUser(fullName, email, password, result -> runOnUiThread(() -> {
+            if (isFinishing() || isDestroyed()) {
+                return;
+            }
+            btnSignUp.setEnabled(true);
+
+            if (result.isSuccess()) {
+                Toast.makeText(this, R.string.msg_register_success, Toast.LENGTH_SHORT).show();
+                Intent loginIntent = new Intent(RegisterActivity.this, LoginActivity.class);
+                startActivity(loginIntent);
+                finish();
+            } else if (result.getErrorType() == UserRepository.AuthResult.ErrorType.EMAIL_EXISTS) {
+                etEmail.setError(getString(R.string.error_email_exists));
+                etEmail.requestFocus();
+                Toast.makeText(this, R.string.error_email_exists, Toast.LENGTH_SHORT).show();
+            } else {
+                Toast.makeText(this, R.string.error_registration_failed, Toast.LENGTH_SHORT).show();
+            }
+        }));
     }
 }

@@ -13,15 +13,31 @@ import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.focusly.android.database.FocusLyDatabase;
+import com.focusly.android.util.AuthNavigator;
+import com.focusly.android.util.SessionManager;
+
 /**
  * Welcome / Startup Activity for FocusLy.
- * Displays brand logo, tagline, "Get Started" action and link to Log In.
+ * Redirects active sessions directly to the role landing screen, or displays
+ * brand logo, tagline, "Get Started" action and link to Log In.
  */
 public class MainActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
+        // Ensure Room database and default admin seeding start off the main thread on launch.
+        FocusLyDatabase.getInstance(getApplicationContext());
+
+        SessionManager sessionManager = new SessionManager(this);
+        if (sessionManager.isLoggedIn()) {
+            startActivity(AuthNavigator.createRoleLandingIntent(this, sessionManager.getUserRole()));
+            finish();
+            return;
+        }
+
         setContentView(R.layout.activity_main);
 
         Button btnGetStarted = findViewById(R.id.btnGetStarted);
