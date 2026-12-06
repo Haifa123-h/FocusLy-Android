@@ -140,7 +140,8 @@ public class LoginActivity extends AppCompatActivity {
      */
     private void validateAndLogin() {
         String email = etEmail.getText().toString().trim();
-        String password = etPassword.getText().toString().trim();
+        // Preserve the exact password entered; whitespace may be part of a valid password.
+        String password = etPassword.getText().toString();
 
         // 1. Email Validation
         if (email.isEmpty()) {

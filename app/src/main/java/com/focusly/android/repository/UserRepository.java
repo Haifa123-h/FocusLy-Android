@@ -7,6 +7,8 @@ import com.focusly.android.database.FocusLyDatabase;
 import com.focusly.android.model.User;
 import com.focusly.android.util.PasswordUtils;
 
+import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
 import java.util.concurrent.ExecutorService;
@@ -208,6 +210,30 @@ public class UserRepository {
             List<User> users = userDao.getAllUsers();
             if (callback != null) {
                 callback.onResult(users);
+            }
+        });
+    }
+
+    /**
+     * Fetches all registered users except the user matching {@code excludedUserId},
+     * sorted alphabetically by full name.
+     */
+    public void getRegisteredUsersExcluding(int excludedUserId, RepositoryCallback<List<User>> callback) {
+        executorService.execute(() -> {
+            List<User> allUsers = userDao.getAllUsers();
+            List<User> filteredUsers = new ArrayList<>();
+            if (allUsers != null) {
+                for (User user : allUsers) {
+                    if (user != null && user.getId() != excludedUserId) {
+                        filteredUsers.add(user);
+                    }
+                }
+            }
+            filteredUsers.sort(Comparator.comparing(
+                    user -> user.getFullName() != null ? user.getFullName().trim().toLowerCase(Locale.ROOT) : ""
+            ));
+            if (callback != null) {
+                callback.onResult(filteredUsers);
             }
         });
     }
