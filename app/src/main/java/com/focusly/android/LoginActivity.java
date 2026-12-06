@@ -18,28 +18,46 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.focusly.android.model.User;
+import com.focusly.android.repository.UserRepository;
+import com.focusly.android.util.AuthNavigator;
+import com.focusly.android.util.SessionManager;
+
 /**
  * Login Activity for FocusLy.
- * Handles user sign-in form interaction, password visibility toggle, and validation.
+ * Handles user sign-in form interaction, password visibility toggle, validation, and authentication.
  */
 public class LoginActivity extends AppCompatActivity {
 
     private EditText etEmail;
     private EditText etPassword;
     private TextView tvShowHidePassword;
+    private Button btnLogIn;
     private boolean isPasswordVisible = false;
+    private UserRepository userRepository;
+    private SessionManager sessionManager;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
+        sessionManager = new SessionManager(this);
+        if (sessionManager.isLoggedIn()) {
+            startActivity(AuthNavigator.createRoleLandingIntent(this, sessionManager.getUserRole()));
+            finish();
+            return;
+        }
+
         setContentView(R.layout.activity_login);
+
+        userRepository = new UserRepository(this);
 
         // Bind Views
         etEmail = findViewById(R.id.etEmail);
         etPassword = findViewById(R.id.etPassword);
         tvShowHidePassword = findViewById(R.id.tvShowHidePassword);
         TextView tvForgotPassword = findViewById(R.id.tvForgotPassword);
-        Button btnLogIn = findViewById(R.id.btnLogIn);
+        btnLogIn = findViewById(R.id.btnLogIn);
         Button btnGoogleSignIn = findViewById(R.id.btnGoogleSignIn);
         TextView tvDontHaveAccount = findViewById(R.id.tvDontHaveAccount);
 
@@ -148,7 +166,25 @@ public class LoginActivity extends AppCompatActivity {
             return;
         }
 
-        // Success - Local Validation Passed
-        Toast.makeText(this, "Login form validated. Authentication will be implemented later.", Toast.LENGTH_LONG).show();
+        // 3. Authenticate against Room asynchronously
+        btnLogIn.setEnabled(false);
+        userRepository.loginUser(email, password, result -> runOnUiThread(() -> {
+            if (isFinishing() || isDestroyed()) {
+                return;
+            }
+            btnLogIn.setEnabled(true);
+
+            if (result.isSuccess() && result.getUser() != null) {
+                User authenticatedUser = result.getUser();
+                sessionManager.saveSession(authenticatedUser.getId(), authenticatedUser.getRole());
+                Toast.makeText(this, R.string.msg_login_success, Toast.LENGTH_SHORT).show();
+                startActivity(AuthNavigator.createRoleLandingIntent(LoginActivity.this, authenticatedUser.getRole()));
+                finish();
+            } else {
+                etPassword.setError(getString(R.string.error_invalid_credentials));
+                etPassword.requestFocus();
+                Toast.makeText(this, R.string.error_invalid_credentials, Toast.LENGTH_SHORT).show();
+            }
+        }));
     }
 }

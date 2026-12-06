@@ -38,4 +38,16 @@
     <string name="error_terms_required">You must agree to the terms &amp; conditions</string>
     <string name="msg_login_success">Signed in successfully!</string>
     <string name="msg_register_success">Account created successfully!</string>
+    <string name="error_email_exists">An account with this email already exists</string>
+    <string name="error_invalid_credentials">Invalid email or password</string>
+    <string name="error_registration_failed">Unable to create account. Please try again.</string>
+
+    <!-- Temporary Role Landing Screen Strings -->
+    <string name="welcome_admin_title">Welcome, Administrator</string>
+    <string name="welcome_user_title">Welcome back</string>
+    <string name="label_current_user">Signed in as</string>
+    <string name="label_role_prefix">Role: %1$s</string>
+    <string name="landing_placeholder_subtitle">Your FocusLy workspace is ready. Dashboards are coming in Phase 3.</string>
+    <string name="btn_logout">Log Out</string>
+    <string name="msg_logged_out">Signed out successfully.</string>
 </resources>
