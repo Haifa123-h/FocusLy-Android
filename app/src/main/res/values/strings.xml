@@ -42,12 +42,23 @@
     <string name="error_invalid_credentials">Invalid email or password</string>
     <string name="error_registration_failed">Unable to create account. Please try again.</string>
 
-    <!-- Temporary Role Landing Screen Strings -->
+    <!-- Role Dashboard Strings -->
     <string name="welcome_admin_title">Welcome, Administrator</string>
     <string name="welcome_user_title">Welcome back</string>
-    <string name="label_current_user">Signed in as</string>
-    <string name="label_role_prefix">Role: %1$s</string>
-    <string name="landing_placeholder_subtitle">Your FocusLy workspace is ready. Dashboards are coming in Phase 3.</string>
+    <string name="welcome_user_name">Welcome, %1$s</string>
+    <string name="role_admin_label">Administrator</string>
+    <string name="role_user_label">Regular User</string>
+    <string name="admin_dashboard_subtitle">Review registered accounts across your FocusLy workspace.</string>
+    <string name="admin_users_section_title">Registered Users</string>
+    <plurals name="admin_users_count">
+        <item quantity="one">%1$d user</item>
+        <item quantity="other">%1$d users</item>
+    </plurals>
+    <string name="admin_no_other_users">No other registered users yet.</string>
+    <string name="user_dashboard_subtitle">Stay grounded and organize your daily focus.</string>
+    <string name="user_tasks_section_title">Personal Tasks</string>
+    <string name="user_tasks_placeholder_title">Your task space is ready</string>
+    <string name="user_tasks_placeholder_body">Personal tasks and focus categories will appear here in the next phase.</string>
     <string name="btn_logout">Log Out</string>
     <string name="msg_logged_out">Signed out successfully.</string>
 </resources>
