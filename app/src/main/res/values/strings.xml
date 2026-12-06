@@ -56,9 +56,24 @@
     </plurals>
     <string name="admin_no_other_users">No other registered users yet.</string>
     <string name="user_dashboard_subtitle">Stay grounded and organize your daily focus.</string>
-    <string name="user_tasks_section_title">Personal Tasks</string>
-    <string name="user_tasks_placeholder_title">Your task space is ready</string>
-    <string name="user_tasks_placeholder_body">Personal tasks and focus categories will appear here in the next phase.</string>
+    <string name="user_home_summary_title">Your task overview</string>
+    <string name="user_total_tasks">Total</string>
+    <string name="user_completed_tasks">Completed</string>
+    <string name="user_pending_tasks">Pending</string>
+    <string name="user_recent_tasks_title">Recent tasks</string>
+    <string name="user_tasks_empty">No tasks yet. Your tasks will appear here when you add them.</string>
+    <string name="user_section_placeholder">This section is ready for a future FocusLy update.</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_tasks">My Tasks</string>
+    <string name="nav_projects">My Projects</string>
+    <string name="nav_profile">Profile</string>
+    <string name="section_tasks_title">My Tasks</string>
+    <string name="section_projects_title">My Projects</string>
+    <string name="section_profile_title">Profile</string>
+    <string name="user_recent_task_row">%1$s · %2$s</string>
+    <string name="user_task_status_completed">Completed</string>
+    <string name="user_task_status_pending">Pending</string>
+    <string name="user_untitled_task">Untitled task</string>
     <string name="btn_logout">Log Out</string>
     <string name="msg_logged_out">Signed out successfully.</string>
 </resources>
