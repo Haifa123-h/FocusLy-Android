@@ -152,7 +152,8 @@ public class UserLandingActivity extends RoleLandingActivity {
             taskRow.setText(getString(R.string.user_recent_task_row, title, status));
             taskRow.setTextColor(ContextCompat.getColor(this, R.color.focusly_text_primary));
             taskRow.setTextSize(14);
-            taskRow.setPadding(0, 14, 0, 14);
+            int rowPadding = (int) (14 * getResources().getDisplayMetrics().density + 0.5f);
+            taskRow.setPadding(0, rowPadding, 0, rowPadding);
             recentTasks.addView(taskRow, new LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.MATCH_PARENT,
                     LinearLayout.LayoutParams.WRAP_CONTENT));
